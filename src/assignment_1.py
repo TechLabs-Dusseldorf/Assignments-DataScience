@@ -7,7 +7,8 @@ def load_data(file_path: str) -> pd.DataFrame:
     Return the loaded DataFrame.
     """
     # TODO: Implement this function
-    pass
+    df = pd.read_csv(file_path)
+    return df
 
 def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     """
