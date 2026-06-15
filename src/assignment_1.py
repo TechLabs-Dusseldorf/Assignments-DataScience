@@ -6,16 +6,16 @@ def load_data(file_path: str) -> pd.DataFrame:
     Load the CSV file using pandas.
     Return the loaded DataFrame.
     """
-    # TODO: Implement this function
-    pass
+    return pd.read_csv(file_path)
 
 def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     """
     Handle missing values in the 'Age' column by filling them with the median age.
     Should return the modified DataFrame.
     """
-    # TODO: Implement this function
-    pass
+    median_age = df["Age"].median()
+    df["Age"] = df["Age"].fillna(median_age)
+    return df
 
 def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     """
@@ -23,16 +23,23 @@ def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     Missing values in these columns should be treated as False before conversion.
     Should return the modified DataFrame.
     """
-    # TODO: Implement this function
-    pass
+    df["CryoSleep"] = df["CryoSleep"].fillna(False).astype('bool')
+    df["VIP"] = df["VIP"].fillna(False).astype('bool')
+    return df
 
 if __name__ == "__main__":
     # This block allows students to test their code locally
     try:
+
         data = load_data("data/train.csv")
+
+        print(data.describe())
         data = clean_age(data)
+        print(data.describe())
+
         data = convert_types(data)
         print("Basic cleaning successful!")
-        print(data.head())
+        print(data.head(20))
+
     except Exception as e:
         print(f"Error during execution: {e}")
