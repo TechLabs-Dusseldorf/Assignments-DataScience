@@ -7,7 +7,8 @@ def load_data(file_path: str) -> pd.DataFrame:
     Return the loaded DataFrame.
     """
     # TODO: Implement this function
-    pass
+    data = pd.read_csv(file_path)
+    return data
 
 def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -15,7 +16,9 @@ def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    mA = df['Age'].median()
+    df['Age'] = df['Age'].fillna(mA)
+    return df
 
 def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     """
@@ -24,7 +27,11 @@ def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    for col in ['CryoSleep','VIP']:
+        df[col]=df[col].fillna(False)
+        df[col]=df[col].astype(bool)
+
+    return df
 
 if __name__ == "__main__":
     # This block allows students to test their code locally
