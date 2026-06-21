@@ -7,7 +7,7 @@ def load_data(file_path: str) -> pd.DataFrame:
     Return the loaded DataFrame.
     """
     # TODO: Implement this function
-    pass
+    return pd.read_csv(file_path)
 
 def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -15,7 +15,9 @@ def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    median = df['Age'].median()
+    df['Age'] = df['Age'].fillna(median)
+    return df
 
 def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     """
@@ -24,12 +26,14 @@ def convert_types(df:pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    df['CryoSleep'] = df['CryoSleep'].fillna(False).astype(bool)
+    df['VIP'] = df['VIP'].fillna(False).astype(bool)
+    return df
 
 if __name__ == "__main__":
     # This block allows students to test their code locally
     try:
-        data = load_data("data/train.csv")
+        data = load_data("../data/train.csv")
         data = clean_age(data)
         data = convert_types(data)
         print("Basic cleaning successful!")
