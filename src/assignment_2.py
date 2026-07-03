@@ -33,7 +33,7 @@ def filter_outliers_iqr(df: pd.DataFrame, column_name: str) -> pd.Series:
     - Calculate IQR = Q3 - Q1.
     - Define bounds: Lower = Q1 - 1.5 * IQR, Upper = Q3 + 1.5 * IQR.
     - Keep only rows where the column value is within [Lower, Upper].
-    Should return a Series containing the filtered column values.
+    Should return a DataFrame containing the filtered column values.
     """
     Q1 = df[column_name].quantile(0.25)
     Q3 = df[column_name].quantile(0.75)
