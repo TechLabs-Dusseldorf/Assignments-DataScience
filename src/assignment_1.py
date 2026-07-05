@@ -15,8 +15,8 @@ def clean_age(df: pd.DataFrame) -> pd.DataFrame:
     Handle missing values in the 'Age' column by filling them with the median age.
     Should return the modified DataFrame.
     """
-    median_age = df["Age"].median()
-    df["Age"] = df["Age"].fillna(median_age)
+    median_age = df['Age'].median()
+    df['Age'] = df['Age'].fillna(median_age)
     return df
 
 
