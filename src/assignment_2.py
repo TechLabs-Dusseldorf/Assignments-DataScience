@@ -9,7 +9,11 @@ def calculate_total_spending(df: pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    
+    df[['RoomService', 'FoodCourt', 'ShoppingMall', 'Spa', 'VRDeck']] = df[['RoomService', 'FoodCourt', 'ShoppingMall', 'Spa', 'VRDeck']].fillna(0)
+    df["TotalSpending"] = df.RoomService + df.FoodCourt + df.ShoppingMall + df.Spa + df.VRDeck
+
+    return df
 
 def parse_cabin(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -20,7 +24,13 @@ def parse_cabin(df: pd.DataFrame) -> pd.DataFrame:
     Should return the modified DataFrame.
     """
     # TODO: Implement this function
-    pass
+    
+
+    df[["Deck", "CabinNum", "Side"]] = df["Cabin"].str.split("/", expand=True)
+    df["CabinNum"] = df["CabinNum"].astype(float)
+
+    return df
+    
 
 def filter_outliers_iqr(df: pd.DataFrame, column_name: str) -> pd.Series:
     """
@@ -32,7 +42,17 @@ def filter_outliers_iqr(df: pd.DataFrame, column_name: str) -> pd.Series:
     Should return a Series containing the filtered column values.
     """
     # TODO: Implement this function
-    pass
+    Q1 = df[column_name].quantile(0.25)
+    Q3 = df[column_name].quantile(0.75)
+    IQR = Q3 - Q1
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+
+    df[df[column_name] >= lower] 
+    df[(bedingung1) & (bedingung2)]
+
+
+    
 
 if __name__ == "__main__":
     # Test your logic here
